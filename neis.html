@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나이스 확장 설치</title>
+<meta name="description" content="우땅이를 위한 평어 도우미의 '우땅이 평어 → 나이스' 크롬 확장을 설치하는 단계별 슬라이드">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fffdf8; --ink:#1d1b16; --ink2:#4a463d; --sub:#736d60; --line:#e3ddd0; --line2:#d6cfbf; --soft:#f1ede3;
+  --accent:#1f3a5f; --accent-soft:#e9eef5; --warn:#b4471b; --warn-soft:#fbeee6;
+  --l0:#1f4fb4; --l1:#1f7a4a; --l2:#c47a12;
+  --shadow:0 1px 0 rgba(60,50,30,.04),0 10px 30px -18px rgba(60,48,25,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13130f; --paper:#1c1b17; --ink:#ece8de; --ink2:#cfc9bb; --sub:#9c9584; --line:#2e2c25; --line2:#3a372e; --soft:#22211b;
+    --accent:#9db8e6; --accent-soft:#1d2534; --warn:#f0915f; --warn-soft:#2c1d14;
+    --l0:#7ea2ef; --l1:#5fc28b; --l2:#e9a748;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 12px 30px -18px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13130f; --paper:#1c1b17; --ink:#ece8de; --ink2:#cfc9bb; --sub:#9c9584; --line:#2e2c25; --line2:#3a372e; --soft:#22211b;
+  --accent:#9db8e6; --accent-soft:#1d2534; --warn:#f0915f; --warn-soft:#2c1d14;
+  --l0:#7ea2ef; --l1:#5fc28b; --l2:#e9a748;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 12px 30px -18px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow:hidden}
+a{color:var(--accent)}
+b{font-weight:700}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1280px;margin:0 auto;padding:0 16px}
+/* 위 */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px;flex:none}
+.logo{display:flex;gap:3px}
+.logo i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:11px}
+.top .name{font-weight:800;font-size:15px}
+.top .sp{flex:1}
+.ghost{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--paper);color:var(--ink);padding:6px 11px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ghost:hover{border-color:var(--ink)}
+.ghost:disabled{opacity:.35;cursor:default;border-color:var(--line2)}
+@media(max-width:520px){.top .name{display:none}}
+/* 슬라이드 */
+.deck{flex:1;min-height:0;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;gap:12px;padding:6px 0 4px}
+.slide.on{display:flex;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.head{flex:none;display:flex;align-items:flex-start;gap:14px}
+.no{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:19px;transform:rotate(-8deg);background:var(--paper)}
+.head h2{margin:0;font-size:clamp(21px,2.6vw,30px);line-height:1.3;letter-spacing:-.01em}
+.head p{margin:4px 0 0;color:var(--ink2);font-size:clamp(15px,1.5vw,17px)}
+.head .stuck{margin-left:auto;flex:none;font-size:14px;font-weight:700;color:var(--warn);background:var(--warn-soft);text-decoration:none;border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:999px;padding:5px 13px;white-space:nowrap}
+.head .stuck:hover{border-color:var(--warn)}
+@media(max-width:620px){.head{flex-wrap:wrap}.head .stuck{margin-left:60px}}
+kbd,code{font-family:inherit;font-size:.92em;background:var(--soft);border:1px solid var(--line2);border-radius:7px;padding:1px 7px;font-weight:600;color:var(--ink)}
+/* 그림 칸 */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.shot{position:relative;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.shot img{width:100%;height:100%;display:block}
+.ring{position:absolute;border:3px solid var(--l2);border-radius:12px;box-shadow:0 0 0 4px rgba(196,122,18,.18);pointer-events:none;animation:pulse 1.8s ease-in-out infinite}
+.ring b{position:absolute;top:-13px;right:-13px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--l2);color:#fff;font-size:13px;line-height:26px;text-align:center;font-weight:800}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(196,122,18,.06)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+/* 표지 */
+.cover{justify-content:center;align-items:flex-start;gap:20px;padding-left:clamp(0px,4vw,60px)}
+.cover h1{font-size:clamp(30px,5vw,56px);line-height:1.18;letter-spacing:-.025em;margin:0}
+.cover p{margin:0;color:var(--ink2);max-width:640px;font-size:clamp(16px,1.7vw,19px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;color:var(--ink2)}
+.big{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font:inherit;font-weight:800;font-size:18px;padding:14px 24px;border-radius:14px;border:0;cursor:pointer}
+.big:hover{background:var(--accent)}
+.big svg{width:20px;height:20px}
+/* 그림(캡처 대신) */
+.mock{width:min(760px,100%);background:var(--paper);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);padding:clamp(18px,3vw,34px);position:relative}
+@media(min-width:1000px) and (min-height:640px){.mock{zoom:1.3}}
+.mock .tagd{position:absolute;top:12px;right:14px;font-size:12px;color:var(--sub)}
+.flowrow{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,34px);flex-wrap:wrap}
+.ico{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink2);text-align:center}
+.ico svg{width:clamp(56px,8vw,84px);height:auto}
+.arrow{font-size:28px;color:var(--sub)}
+.menu{margin:22px auto 0;width:min(300px,100%);border:1px solid var(--line2);border-radius:10px;background:var(--bg);padding:6px;font-size:15px}
+.menu div{padding:7px 12px;border-radius:7px;color:var(--ink2)}
+.menu div.hit{outline:3px solid var(--l2);background:var(--paper);color:var(--ink);font-weight:700}
+.bar{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:clamp(15px,2vw,19px)}
+.bar .url{flex:1;font-weight:700}
+.tb{display:flex;align-items:center;justify-content:flex-end;gap:14px;background:var(--soft);border:1px solid var(--line2);border-radius:12px;padding:10px 16px}
+.tb .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.tb .ic.hit{outline:3px solid var(--l2);background:var(--paper)}
+.drop{margin:10px 0 0 auto;width:min(360px,100%);background:var(--paper);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px}
+.drop .t{font-size:13px;color:var(--sub);padding:2px 4px 8px}
+.drop .row{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:8px;font-weight:600}
+.drop .row .pin{margin-left:auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;outline:3px solid var(--l2)}
+.extico{width:22px;height:22px;border-radius:6px;background:#1d1b16;display:grid;place-items:center;color:#fff;font-size:10px}
+.copyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+.copy.ok{border-color:var(--l1);color:var(--l1)}
+/* 마지막 두 장 */
+.useflow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+.useflow div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.useflow em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--accent)}
+@media(max-width:620px){.useflow{grid-template-columns:1fr}}
+.faqwrap{flex:1;min-height:0;overflow:auto;padding-right:4px}
+details.faq{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 18px}
+details.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+";color:var(--sub);font-weight:800;width:14px}
+details.faq[open] summary::before{content:"−"}
+details.faq.flash{border-color:var(--l2);box-shadow:0 0 0 3px rgba(196,122,18,.2)}
+details.faq .a{padding:0 0 14px 24px;color:var(--ink2);font-size:16px}
+details.faq .a p{margin:6px 0}
+/* 아래 */
+.foot{flex:none;display:flex;align-items:center;gap:12px;padding:10px 0 14px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:10px;height:10px;border-radius:5px;border:0;background:var(--line2);padding:0;cursor:pointer;transition:width .2s,background .2s}
+.dots button.on{width:26px;background:var(--ink)}
+.dots button.done{background:var(--sub)}
+.foot .cnt{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.foot .sp{flex:1}
+.nav{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:12px;cursor:pointer}
+.nav:hover{background:var(--accent)}
+.nav.prev{background:var(--paper);color:var(--ink);border:1px solid var(--line2)}
+.nav:disabled{opacity:.3;cursor:default}
+.hintk{font-size:13px;color:var(--sub)}
+@media(max-width:620px){.hintk,.dots{display:none}}
+.foot .cnt{white-space:nowrap}
+</style></head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo" aria-hidden="true"><i style="background:var(--l0)">◎</i><i style="background:var(--l1)">○</i><i style="background:var(--l2)">△</i></div>
+    <span class="name">우땅이 평어 → 나이스 확장 설치</span>
+    <span class="sp"></span>
+    <button class="ghost" id="themeBtn" title="밝게·어둡게 (D)" aria-label="밝게·어둡게">◐</button>
+    <a class="ghost" href="./">← 평어 도우미</a>
+  </div>
+
+  <div class="deck" id="deck">
+
+    <section class="slide cover" data-t="시작">
+      <div class="chips"><span>컴퓨터마다 한 번</span><span>5분</span><span>7단계</span></div>
+      <h1>나이스 넣기 확장<br>설치하기</h1>
+      <p>평어 도우미에서 만든 평어를 나이스 칸에 번호 차례로 넣어 주는 크롬 확장이에요. 이 창을 크롬 옆에 띄워 두고 한 장씩 따라 하세요.</p>
+      <button class="big" data-go="1">시작하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </section>
+
+    <section class="slide" data-t="zip 받기">
+      <div class="head"><span class="no">1</span><div><h2>확장 파일(zip)을 받아요</h2><p>받은 파일은 보통 <b>다운로드</b> 폴더에 들어가요.</p></div></div>
+      <div class="stage"><div class="mock" style="text-align:center">
+        <div class="ico" style="margin-bottom:22px"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="6" width="40" height="52" rx="6" fill="var(--soft)" stroke="var(--line2)" stroke-width="2"/><path d="M32 6v30" stroke="var(--sub)" stroke-width="3" stroke-dasharray="4 4"/><rect x="26" y="34" width="12" height="12" rx="3" fill="var(--paper)" stroke="var(--sub)" stroke-width="2"/></svg>wootang-neis.zip</div>
+        <a class="big" href="wootang-neis.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>zip 받기</a>
+      </div></div>
+    </section>
+
+    <section class="slide" data-t="압축 풀기">
+      <div class="head"><span class="no">2</span><div><h2>바탕화면에 압축을 풀어요</h2><p>zip을 바탕화면으로 끌어다 놓고 <b>오른쪽 클릭 → 압축 풀기</b>. 이 폴더는 지우지 마세요.</p></div><a class="stuck" href="#f-gone" data-faq="f-gone">막혔어요</a></div>
+      <div class="stage"><div class="mock">
+        <span class="tagd">그림</span>
+        <div class="flowrow">
+          <div class="ico"><svg viewBox="0 0 64 64" fill="none"><rect x="12" y="6" width="40" height="52" rx="6" fill="var(--soft)" stroke="var(--line2)" stroke-width="2"/><path d="M32 6v30" stroke="var(--sub)" stroke-width="3" stroke-dasharray="4 4"/><rect x="26" y="34" width="12" height="12" rx="3" fill="var(--paper)" stroke="var(--sub)" stroke-width="2"/></svg>wootang-neis.zip</div>
+          <span class="arrow">→</span>
+          <div class="ico"><svg viewBox="0 0 64 64" fill="none"><path d="M6 16a4 4 0 0 1 4-4h14l6 6h24a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#e9c46a" stroke="#c99a12" stroke-width="2"/></svg>바탕화면<br><b style="color:var(--ink)">wootang-neis</b></div>
+        </div>
+        <div class="menu"><div>열기</div><div class="hit">압축 풀기…</div><div>반디집이면 “wootang-neis\”에 풀기</div></div>
+      </div></div>
+    </section>
+
+    <section class="slide" data-t="확장 화면">
+      <div class="head"><span class="no">3</span><div><h2>크롬 주소창에 <code>chrome://extensions</code></h2><p>복사해서 크롬 주소창에 붙여 넣고 Enter. (이 주소는 눌러서 열리지 않아요)</p></div></div>
+      <div class="stage"><div class="mock">
+        <span class="tagd">그림</span>
+        <div class="bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="url">chrome://extensions</span><kbd>Enter</kbd></div>
+        <div class="copyrow"><button class="ghost copy" data-copy="chrome://extensions" style="font-size:16px;padding:10px 16px">주소 복사</button><span style="color:var(--sub);font-size:15px">또는 크롬 오른쪽 위 ⋮ → 확장 프로그램 → 확장 프로그램 관리</span></div>
+      </div></div>
+    </section>
+
+    <section class="slide" data-t="개발자 모드">
+      <div class="head"><span class="no">4</span><div><h2>오른쪽 위 <b>개발자 모드</b>를 켜요</h2><p>스위치가 파랗게 바뀌면 돼요.</p></div><a class="stuck" href="#f-dev" data-faq="f-dev">안 켜져요</a></div>
+      <div class="stage"><div class="shot" data-r="1-devoff" data-ar="1200/300"><img src="guide/1-devoff.webp" alt="크롬 확장 프로그램 화면 오른쪽 위의 꺼진 개발자 모드 스위치"></div></div>
+    </section>
+
+    <section class="slide" data-t="폴더 넣기">
+      <div class="head"><span class="no">5</span><div><h2><b>압축해제된 확장 프로그램 로드</b> → 폴더 고르기</h2><p>창이 뜨면 <b>바탕화면 → wootang-neis</b> 폴더를 고르고 <b>[폴더 선택]</b>.</p></div><a class="stuck" href="#f-manifest" data-faq="f-manifest">오류가 떠요</a></div>
+      <div class="stage"><div class="shot" data-r="2-devon" data-ar="1400/620"><img src="guide/2-devon.webp" alt="개발자 모드를 켜면 왼쪽 위에 생기는 압축해제된 확장 프로그램 로드 버튼"></div></div>
+    </section>
+
+    <section class="slide" data-t="한 번에 보기">
+      <div class="head"><span class="no">↻</span><div><h2>4~5단계를 한 번에 보면</h2><p>개발자 모드 → 로드 버튼 → 폴더 고르기 → 카드가 생겨요.</p></div></div>
+      <div class="stage"><div class="shot" data-ar="1100/430"><img src="guide/install.webp" alt="개발자 모드를 켜고 로드 버튼을 누르고 폴더를 고르면 확장 카드가 생기는 움직이는 그림"></div></div>
+    </section>
+
+    <section class="slide" data-t="설치 확인">
+      <div class="head"><span class="no">6</span><div><h2>이 카드가 생기면 설치 끝</h2><p>오른쪽 아래 스위치가 파랗게 켜져 있으면 돼요.</p></div><a class="stuck" href="#f-manifest" data-faq="f-manifest">빨간 오류가 있어요</a></div>
+      <div class="stage"><div class="shot" data-r="3-loaded" data-ar="1380/860"><img src="guide/3-loaded.webp" alt="확장 프로그램 목록에 생긴 우땅이 평어 → 나이스 카드"></div></div>
+    </section>
+
+    <section class="slide" data-t="버튼 꺼내기">
+      <div class="head"><span class="no">7</span><div><h2>퍼즐 조각 → <b>핀</b>을 눌러 꺼내 두어요</h2><p>주소창 오른쪽에 확장 버튼이 늘 보여요. 그다음 평어 도우미 탭은 <b>새로고침(F5)</b>.</p></div></div>
+      <div class="stage"><div class="mock">
+        <span class="tagd">그림</span>
+        <div class="tb">
+          <span style="margin-right:auto;color:var(--sub);font-size:14px">크롬 오른쪽 위</span>
+          <span class="ic hit" title="확장 프로그램"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 0 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 0 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg></span>
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+        </div>
+        <div class="drop"><div class="t">확장 프로그램</div>
+          <div class="row"><span class="extico">우</span>우땅이 평어 → 나이스<span class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6l-1 6 4 4H6l4-4z"/><path d="M12 14v7"/></svg></span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" data-t="쓰는 법">
+      <div class="head"><span class="no">✓</span><div><h2>설치 끝! 이제 이렇게 써요</h2><p>처음엔 확장 창에서 <b>2명만 (시험)</b>으로 넣어 보세요. 저장은 화면을 보고 직접.</p></div></div>
+      <div class="useflow">
+        <div><em>평어 도우미</em>평어 만들기 → <b>나이스로 보내기</b></div>
+        <div><em>나이스</em>넣을 화면 열고 <b>1번 학생 칸</b> 누르기</div>
+        <div><em>확장 버튼</em>넣을 것 고르고 <b>넣기</b> → 확인 후 <b>저장</b></div>
+      </div>
+      <div class="stage"><div class="shot" data-r="4-send" data-ar="1600/498"><img src="guide/4-send.webp" alt="평어 도우미의 나이스로 보내기 버튼과 확장에 보냈다는 알림"></div></div>
+    </section>
+
+    <section class="slide" data-t="안 될 때" id="faqSlide">
+      <div class="head"><span class="no">?</span><div><h2>안 될 때</h2><p>눌러서 펼쳐 보세요.</p></div></div>
+      <div class="faqwrap">
+        <details class="faq" id="f-dev"><summary>개발자 모드가 안 켜져요 · 회색으로 막혀 있어요</summary><div class="a">
+          <p>학교 컴퓨터에서 정책으로 막아 둔 경우예요. 정보 담당 선생님께 여쭤 보거나, 확장 없이 넣으세요.</p>
+          <p><b>확장 없이</b>: 평어 도우미 <b>[이 과목 평어 복사]</b> → 나이스 학기말종합의견 <b>첫 학생 칸</b>에 붙여 넣기(번호 차례로 한 줄씩 복사돼요). 붙인 뒤 칸이 맞게 들어갔는지 꼭 보세요. 창체는 <b>[엑셀로 받기]</b> 파일의 평어 열을 같은 방법으로.</p>
+        </div></details>
+        <details class="faq" id="f-manifest"><summary>“매니페스트 파일이 없거나 읽을 수 없습니다” · 빨간 오류</summary><div class="a">
+          <p>폴더를 한 단계 바깥이나 안쪽으로 고른 경우예요. <code>manifest.json</code>이 <b>바로 안에 들어 있는</b> 폴더를 고르세요. <code>wootang-neis\wootang-neis</code>처럼 겹쳤다면 안쪽 폴더를 고르면 돼요.</p>
+        </div></details>
+        <details class="faq" id="f-send"><summary>[나이스로 보내기]를 누르면 이 안내가 다시 열려요</summary><div class="a">
+          <p>평어 도우미가 확장을 아직 모르는 거예요. 평어 도우미 탭을 <b>새로고침(F5)</b>한 뒤 다시 눌러 주세요. 그래도 같으면 확장 화면에서 카드 스위치가 켜져 있는지 보세요.</p>
+        </div></details>
+        <details class="faq" id="f-gone"><summary>확장이 사라졌어요 · 폴더를 지웠어요</summary><div class="a">
+          <p>바탕화면의 <code>wootang-neis</code> 폴더를 지웠거나 옮겼을 때, 또는 컴퓨터를 끌 때 바탕화면을 되돌리는 복원 프로그램이 있을 때예요. 1단계부터 다시 하면 돼요.</p>
+        </div></details>
+        <details class="faq" id="f-update"><summary>새 판이 나왔대요 · 업데이트는?</summary><div class="a">
+          <p>zip을 다시 받아 바탕화면 <code>wootang-neis</code> 폴더에 덮어쓰고, 확장 화면 카드의 <b>↻</b>를 누르세요.</p>
+        </div></details>
+        <details class="faq" id="f-safe"><summary>평어가 밖으로 나가지 않나요?</summary><div class="a">
+          <p>평어는 이 컴퓨터 크롬 안에만 저장되고, 확장은 인터넷으로 아무것도 보내지 않아요. 학생 이름 없이 번호 차례로만 넣고, 읽고 쓸 수 있는 곳은 평어 도우미 페이지와 나이스 화면뿐이에요. 저장 버튼은 누르지 않아요.</p>
+        </div></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <button class="nav prev" id="prev" aria-label="이전">←<span class="hintk"> 이전</span></button>
+    <div class="dots" id="dots"></div>
+    <span class="cnt" id="cnt"></span>
+    <span class="sp"></span>
+    <span class="hintk">← → 키로 넘겨요</span>
+    <button class="nav" id="next">다음 →</button>
+  </div>
+</div>
+<script>
+const R={"1-devoff":[[92.5,8.66,6.67,20.0]],"2-devon":[[2.71,19.68,31.96,14.84]],"3-loaded":[[9.06,45.93,59.57,51.16]],"4-send":[[41.83,33.47,16.31,16.53]]};
+const slides=[...document.querySelectorAll('.slide')], N=slides.length;
+let cur=0;
+// 누를 곳 표시
+document.querySelectorAll('.shot[data-r]').forEach(el=>{
+  const list=R[el.dataset.r]||[], many=list.length>1;
+  list.forEach(([x,y,w,h],i)=>{const d=document.createElement('div');d.className='ring';d.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;if(many)d.innerHTML=`<b>${i+1}</b>`;el.appendChild(d);});
+});
+// 캡처를 남은 칸에 비율 그대로 맞추기 (누를 곳 표시가 어긋나지 않게)
+function fit(){
+  const s=slides[cur]; s.querySelectorAll('.shot[data-ar]').forEach(sh=>{
+    const st=sh.parentElement, [a,b]=sh.dataset.ar.split('/').map(Number), ar=a/b;
+    const W=st.clientWidth, H=st.clientHeight; let w=Math.min(W,a), h=w/ar; if(h>H){h=H;w=h*ar;}
+    sh.style.width=Math.floor(w)+'px'; sh.style.height=Math.floor(h)+'px';
+  });
+}
+// 점
+const dots=document.getElementById('dots');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.t||'';b.setAttribute('aria-label',`${i+1}번째 장: ${s.dataset.t||''}`);b.onclick=()=>go(i);dots.appendChild(b);});
+function go(i,push=true){
+  cur=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  [...dots.children].forEach((d,k)=>{d.classList.toggle('on',k===cur);d.classList.toggle('done',k<cur)});
+  document.getElementById('cnt').textContent=`${cur+1} / ${N}`;
+  document.getElementById('prev').disabled=cur===0;
+  const nx=document.getElementById('next'); nx.disabled=cur===N-1; nx.textContent=cur===N-1?'끝':(cur===0?'시작 →':'다음 →');
+  if(push) history.replaceState(null,'','#'+(cur+1));
+  try{localStorage.setItem('py-neis-slide',cur)}catch(e){}
+  requestAnimationFrame(fit);
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+// 막혔어요 → 마지막 장의 그 항목 펼치기
+document.querySelectorAll('[data-faq]').forEach(a=>a.onclick=e=>{
+  e.preventDefault(); go(N-1); const d=document.getElementById(a.dataset.faq);
+  document.querySelectorAll('details.faq').forEach(x=>{x.open=x===d;x.classList.remove('flash')});
+  d.classList.add('flash'); d.scrollIntoView({block:'nearest'}); setTimeout(()=>d.classList.remove('flash'),1600);
+});
+// 키보드·밀기
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}
+  else if(e.key==='Home')go(0); else if(e.key==='End')go(N-1);
+  else if(e.key==='d'||e.key==='D')flip();
+});
+let tx=null; addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null},{passive:true});
+addEventListener('resize',fit);
+document.querySelectorAll('.shot img').forEach(i=>i.addEventListener('load',fit));
+// 주소 복사
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사했어요';b.classList.add('ok');setTimeout(()=>{b.textContent='주소 복사';b.classList.remove('ok')},1800)}catch(e){b.textContent='직접 입력해 주세요'}});
+// 밝게·어둡게
+const root=document.documentElement;
+try{const t=localStorage.getItem('py-theme');if(t)root.dataset.theme=t}catch(e){}
+function flip(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('py-theme',root.dataset.theme)}catch(e){}}
+document.getElementById('themeBtn').onclick=flip;
+// 시작 장: 주소 #번호 > 지난번 본 장 > 표지
+let start=parseInt(location.hash.slice(1))-1;
+if(!(start>=0)){try{start=+localStorage.getItem('py-neis-slide')||0}catch(e){start=0}}
+go(start,false);
+</script>
+</body></html>
