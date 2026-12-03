@@ -581,7 +581,7 @@ body.scrolled .tab .pbar{bottom:4px}
       <div class="stepbtns" id="flow">
         <div class="sb" data-k="1"><span class="sl"><i>1</i><em>수준 넣기 <small>표에서 누르거나 파일을 끌어다 놓기</small></em></span><button class="btn" id="neisBtn" title="나이스 [교과평가(교과별)] 엑셀을 여러 과목 한꺼번에 골라 넣으면 알아서 채워요. 표에서 직접 눌러도 돼요"><svg><use href="#i-up"/></svg>나이스 파일로 한 번에 넣기</button><input type="file" id="neisFile" accept=".xlsx,.xls" multiple hidden></div>
         <div class="sb" data-k="2"><span class="sl"><i>2</i><em>평어 만들기</em></span><button class="btn primary" id="genBtn"><svg><use href="#i-play"/></svg>평어 만들기</button></div>
-        <div class="sb" data-k="3"><span class="sl"><i>3</i><em>복사해 나이스에</em></span><button class="btn" id="copyAll" title="평어만 번호 차례로 한 줄씩 복사해요. 나이스 학기말종합의견의 첫 학생 칸에 붙여 넣으세요 (평어가 없는 번호는 건너뜀)"><svg><use href="#i-copy"/></svg>이 과목 평어 복사</button><span class="sub3"><button class="btn ghost small" id="neisSendBtn" title="만든 평어를 '평어 도우미 → 나이스' 크롬 확장에 보내요. 나이스 화면에서 확장 버튼을 눌러 번호 차례로 넣어요 (저장은 직접)"><svg><use href="#i-play"/></svg>나이스로 보내기</button></span></div>
+        <div class="sb" data-k="3"><span class="sl"><i>3</i><em>나이스에 넣기 <small>학생마다 복사도 돼요</small></em></span><button class="btn" id="neisSendBtn" title="만든 평어(교과·창체 전부)를 '우땅이 평어 → 나이스' 크롬 확장에 보내요. 나이스 화면에서 1번 학생 칸을 누르고 확장 버튼으로 번호 차례로 넣어요 (저장은 직접)"><svg><use href="#i-play"/></svg>나이스로 보내기</button></div>
         <button class="btn ghost small" id="resetBtn" title="이 과목의 수준과 평어를 비워요"><svg><use href="#i-reset"/></svg>초기화</button>
       </div>
       <div class="focus" id="focus"></div>
@@ -590,7 +590,7 @@ body.scrolled .tab .pbar{bottom:4px}
 
     <div class="more">
       <details class="std panel" id="stdBox"><summary>이 과목 성취기준·평가기준 보기</summary><div class="stdlist" id="stdList"></div></details>
-      <details class="std panel" id="howBox"><summary>쓰는 법 자세히</summary><div class="howlist"><div><b class="n">1</b><div><h4>수준 넣기</h4><p>번호마다 성취기준별로 <b>매우·잘함·보통·노력</b>(매우잘함·잘함·보통·노력요함)을 누르거나, 맨 위 <b>전체</b> 줄로 반 전체를 한 번에 채운 뒤 다른 학생만 바꿔요. 나이스에서 내려받은 [교과평가(교과별)] 엑셀을 <b>나이스 파일 넣기</b>로 넣어도 돼요. 과목별 파일을 <b>여러 개 한꺼번에</b> 고르거나 화면에 끌어다 놓으면 과목마다 알아서 채워요. 파일 안의 성취기준 문장으로 알아봐요. 창체(자율·자치, 동아리, 진로)도 교과처럼 활동마다 수준을 눌러요.</p></div></div><div><b class="n">2</b><div><h4>평어 만들기</h4><p>한 번 누르면 수준이 들어간 과목과 창체를 모두 만들어요. 번호 차례로 성취기준을 고르고 문장을 써요. 성취기준이 2개보다 많은 과목은 학생마다 2개만 골라 2문장으로 쓰고, 반 안에서 영역이 고르게 돌아가요. 학생 칸을 눌러 직접 고르면 고른 것 + 자동 1개로 늘 2문장이에요. 마음에 안 들면 <b>다른 문장</b>.</p></div></div><div><b class="n">3</b><div><h4>나이스에 넣기</h4><p>번호 옆 <b>복사</b>로 한 명씩, <b>이 과목 평어 복사</b>로 반 전체 평어를 번호 차례로 한 줄씩 복사해요. <b>나이스로 보내기</b>를 누르면 크롬 확장이 번호 차례로 넣어 줘요. 교과는 나이스 성적 › 학생평가 › <b>학기말종합의견</b>에서 학기 2·과목을 고르고 조회한 뒤 첫 학생 칸에 붙여 넣고 저장하세요. 창체는 1학기 기록 뒤에 이어 붙이세요. 교과학습발달상황은 따로 입력하는 곳이 아니라 학기말종합의견을 모아 보여 주는 화면이에요. 생기부 기재요령은 AI로 만든 문장을 그대로 넣지 말라고 하니, 붙이기 전에 학생마다 읽고 고쳐 주세요. 바이트는 나이스 방식(한글 3, 영문·숫자·공백 1)으로 셌어요.</p></div></div></div></details>
+      <details class="std panel" id="howBox"><summary>쓰는 법 자세히</summary><div class="howlist"><div><b class="n">1</b><div><h4>수준 넣기</h4><p>번호마다 성취기준별로 <b>매우·잘함·보통·노력</b>(매우잘함·잘함·보통·노력요함)을 누르거나, 맨 위 <b>전체</b> 줄로 반 전체를 한 번에 채운 뒤 다른 학생만 바꿔요. 나이스에서 내려받은 [교과평가(교과별)] 엑셀을 <b>나이스 파일 넣기</b>로 넣어도 돼요. 과목별 파일을 <b>여러 개 한꺼번에</b> 고르거나 화면에 끌어다 놓으면 과목마다 알아서 채워요. 파일 안의 성취기준 문장으로 알아봐요. 창체(자율·자치, 동아리, 진로)도 교과처럼 활동마다 수준을 눌러요.</p></div></div><div><b class="n">2</b><div><h4>평어 만들기</h4><p>한 번 누르면 수준이 들어간 과목과 창체를 모두 만들어요. 번호 차례로 성취기준을 고르고 문장을 써요. 성취기준이 2개보다 많은 과목은 학생마다 2개만 골라 2문장으로 쓰고, 반 안에서 영역이 고르게 돌아가요. 학생 칸을 눌러 직접 고르면 고른 것 + 자동 1개로 늘 2문장이에요. 마음에 안 들면 <b>다른 문장</b>.</p></div></div><div><b class="n">3</b><div><h4>나이스에 넣기</h4><p><b>나이스로 보내기</b>를 누르면 만든 평어(교과·창체 전부)가 크롬 확장으로 가요. 나이스 성적 › 학생평가 › <b>학기말종합의견</b>에서 학기 2·과목을 고르고 조회한 뒤 1번 학생 칸을 누르고 확장 버튼 → [넣기]. 저장은 직접 누르세요. 확장 없이 하려면 번호 옆 <b>복사</b>로 한 명씩 붙여 넣으면 돼요. 창체는 1학기 기록 뒤에 이어 붙이세요. 교과학습발달상황은 따로 입력하는 곳이 아니라 학기말종합의견을 모아 보여 주는 화면이에요. 생기부 기재요령은 AI로 만든 문장을 그대로 넣지 말라고 하니, 붙이기 전에 학생마다 읽고 고쳐 주세요. 바이트는 나이스 방식(한글 3, 영문·숫자·공백 1)으로 셌어요.</p></div></div></div></details>
     </div>
 
     <div class="scroll panel"><table class="g" id="grid"></table></div>
@@ -783,7 +783,6 @@ function render(){
   const cc = !!s.cc;
   $('stdBox').hidden = cc; $('neisBtn').hidden = cc;
   $('flow').querySelector('[data-k="1"] em').innerHTML = cc ? '활동 고르기 <small>그대로 두면 자동으로 섞어요</small>' : '수준 넣기 <small>표에서 누르거나 파일을 끌어다 놓기</small>';
-  $('copyAll').innerHTML = `<svg><use href="#i-copy"/></svg>${cc?'이 영역':'이 과목'} 평어 복사`;
   let h = cc ? ccHTML(gen, pick) : `<thead><tr><th>번호</th>${s.items.map(it=>`<th class="code" title="${esc(it.std)}">${esc(it.code)}<span>${esc(it.area)}</span></th>`).join('')}<th style="text-align:left">평어</th><th></th></tr></thead><tbody>`;
   if(!cc){
   h += `<tr class="all"><td class="no">전체</td>${s.items.map((it,i)=>`<td class="lv" data-c="${esc(it.code)}">${segHTML(-1,`data-all="${i}"`)}</td>`).join('')}<td class="txt">${s.items.length>1 ? `누르면 그 성취기준을 반 전체에 넣어요. 대부분 잘함으로 채우고 다른 학생만 바꾸면 빨라요. 학생 칸의 빈 곳을 누르면 그 학생 평어에 꼭 넣을 성취기준을 고를 수 있어요. 남는 자리는 자동으로 채워 늘 ${Math.min(MAXS,s.items.length)}문장이에요.` : `누르면 반 전체에 넣어요. 대부분 잘함으로 채우고 다른 학생만 바꾸면 빨라요. ${s.grp?'나이스에서는 1학기 기록 <b>뒤에 이어 붙이세요</b>.':''}`}</td><td></td></tr>`;
@@ -805,8 +804,8 @@ function render(){
   [...fl].forEach((li,k)=>{ li.classList.toggle('now', k+1===stage); li.classList.toggle('done', k+1<stage); });
   const allTxt = ME.mode==='전담' ? '' : ' (전 과목)';
   $('genBtn').innerHTML = ready ? `<svg><use href="#i-reset"/></svg>다시 만들기${allTxt}` : `<svg><use href="#i-play"/></svg>평어 만들기${allTxt}`;
-  $('genBtn').disabled = !filled || !!running; $('copyAll').disabled = !ready;
-  $('genBtn').classList.toggle('primary', !ready); $('copyAll').classList.toggle('primary', ready);
+  $('genBtn').disabled = !filled || !!running; $('neisSendBtn').disabled = !ready;
+  $('genBtn').classList.toggle('primary', !ready); $('neisSendBtn').classList.toggle('primary', ready);
   $('subjName').textContent = ME.mode==='전담' ? `${G}학년 ${S.cls}반 ${s.name}` : s.name;
   renderFocus();
   bind(pick);
@@ -1071,7 +1070,7 @@ async function generate(){
   const rows=[]; for(let n=1;n<=S.num;n++) if(textOf(n,pick)) rows.push(n);
   // 화면의 평어를 모두 감추고 차례로 채운다
   rows.forEach(n => { const tr=$('grid').querySelector(`tr[data-r="${n}"]`); tr.querySelector('.txt').innerHTML='<div class="t wait">기다리는 중…</div>'; tr.querySelector('.act').classList.add('hide'); });
-  $('prog').hidden=false; $('genBtn').disabled=true; $('copyAll').disabled=true; $('copyAll').classList.remove('primary');
+  $('prog').hidden=false; $('genBtn').disabled=true; $('neisSendBtn').disabled=true; $('neisSendBtn').classList.remove('primary');
   [...$('flow').querySelectorAll('.sb')].forEach((li,k)=>{ li.classList.toggle('now', k===1); li.classList.toggle('done', k<1); });
   const fast = () => token.skip;
   // 전체 연출이 약 5초 안에 끝나게 (11/19 사용자: 9초 → 5초). 학생마다 시간 몫을 정해 두고, 늦으면 기다림을 건너뜀
@@ -1105,13 +1104,13 @@ async function generate(){
 }
 $('genBtn').onclick = generate;
 // 휠로 천천히 내리면 기준선(위에서 70px)을 넘는 순간 한 번만 불리므로 0이 아니라 기준선과 비교한다 (12/1: 0과 비교해 휠 스크롤에선 한 줄로 안 줄던 버그)
-new IntersectionObserver(([e]) => { const down = !e.isIntersecting && e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top + 1 : 71); document.body.classList.toggle('scrolled', down); $('tool').classList.toggle('compact', down && innerWidth>720); }, {rootMargin:`-${58+12}px 0px 0px 0px`}).observe($('toolSentinel'));
+// 페이지가 짧으면(학생 4명) 한 줄로 줄이지 않음: 줄이면 페이지가 짧아져 맨 위로 튕기고 다시 커지는 반복이 생김 (12/3 사용자 '덜컹거림')
+new IntersectionObserver(([e]) => { const room = document.documentElement.scrollHeight - innerHeight; const was = document.body.classList.contains('scrolled'); const down = !e.isIntersecting && e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top + 1 : 71) && (was || room > 420); document.body.classList.toggle('scrolled', down); $('tool').classList.toggle('compact', down && innerWidth>720); }, {rootMargin:`-${58+12}px 0px 0px 0px`}).observe($('toolSentinel'));
 new ResizeObserver(() => { document.documentElement.style.setProperty('--toolh', $('tool').offsetHeight + 'px'); document.documentElement.style.setProperty('--toolw', $('tool').offsetWidth + 'px'); }).observe($('tool'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--tabsh', $('tabs').offsetHeight + 'px')).observe($('tabs'));
 $('numIn').onchange = e => { if(running){ e.target.value=S.num; return; } S.num=Math.max(1,Math.min(40,Math.round(+e.target.value)||S.num)); if(S.gen) S.gen={}; save(); render(); };
 $('skipBtn').onclick = () => { if(running) running.skip=true; };
 // 나이스 [학기말종합의견] 화면은 반/번호·성명이 이미 줄마다 있어서 평어 칸만 붙이면 된다 (11/27 나이스 화면 확인). 평어만 번호 차례로 한 줄씩
-$('copyAll').onclick = () => { const {pick}=assign(); const L=[], nos=[]; for(let n=1;n<=S.num;n++){ const t=textOf(n,pick); if(t){ L.push(t); nos.push(n); } } copy(L.join('\n'), subj().grp ? `${S.subj} 평어 ${L.length}명을 번호 차례로 복사했어요. 나이스 창체에서는 1학기 기록 뒤에 이어 붙이세요` : `${S.subj} 평어 ${L.length}명(${nos[0]}~${nos[nos.length-1]}번, 빈 번호 건너뜀)을 복사했어요. 나이스 학기말종합의견에서 첫 학생 칸을 누르고 붙여 넣으세요`); };
 /* 나이스 입력 도구(크롬 확장)에 넣을 엑셀: 만든 탭마다 시트 하나, 번호·평어 (이름 없음) */
 // 만든 탭마다 {name, cc, rows:[{n,text}]} (엑셀·나이스 확장 공용)
 function exportTabs(){

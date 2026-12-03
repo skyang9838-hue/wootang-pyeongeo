@@ -281,7 +281,6 @@ function go(i,push=true){
   document.getElementById('prev').disabled=cur===0;
   const nx=document.getElementById('next'); nx.disabled=cur===N-1; nx.textContent=cur===N-1?'끝':(cur===0?'시작 →':'다음 →');
   if(push) history.replaceState(null,'','#'+(cur+1));
-  try{localStorage.setItem('py-neis-slide',cur)}catch(e){}
   requestAnimationFrame(fit);
 }
 document.getElementById('prev').onclick=()=>go(cur-1);
@@ -314,7 +313,7 @@ function flip(){const dark=root.dataset.theme?root.dataset.theme==='dark':matchM
 document.getElementById('themeBtn').onclick=flip;
 // 시작 장: 주소 #번호 > 지난번 본 장 > 표지
 let start=parseInt(location.hash.slice(1))-1;
-if(!(start>=0)){try{start=+localStorage.getItem('py-neis-slide')||0}catch(e){start=0}}
+if(!(start>=0)) start=0;   // 늘 1장부터 (12/3 사용자: 마지막 장 기억은 원래 판과 같은 주소라 섞였음)
 go(start,false);
 </script>
 </body></html>
